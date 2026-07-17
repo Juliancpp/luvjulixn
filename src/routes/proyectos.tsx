@@ -5,6 +5,7 @@ import {
 } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
 import { ProjectCard } from "@/components/site/ProjectCard";
+import { Reveal } from "@/components/site/Reveal";
 import { Container } from "@/components/site/primitives";
 import { projectFilters, projects, type ProjectFilter } from "@/lib/projects";
 import { SITE_CONFIG } from "@/lib/site-config";
@@ -51,21 +52,23 @@ function ProjectsPage() {
       tabIndex={-1}
       className="min-h-screen bg-background focus:outline-none"
     >
-      <section className="pt-16 pb-20 md:pt-24 md:pb-28">
+      <section className="premium-dark relative -mt-16 overflow-hidden pt-32 pb-20 text-white md:pt-36 md:pb-28">
+        <div className="technical-grid technical-grid-dark absolute inset-0 opacity-55" />
+        <div className="absolute right-[10%] top-24 h-72 w-72 rounded-full bg-[color:var(--blue-600)]/18 blur-3xl" />
         <Container>
-          <div className="max-w-3xl">
-            <p className="eyebrow">Trabajo seleccionado</p>
-            <h1 className="mt-4 font-display text-4xl font-semibold leading-tight text-foreground sm:text-5xl">
+          <Reveal className="relative max-w-4xl">
+            <p className="eyebrow text-white/62">Trabajo seleccionado</p>
+            <h1 className="section-title mt-5 font-display font-semibold text-white">
               Proyectos y sistemas construidos
             </h1>
-            <p className="mt-5 text-base leading-relaxed text-muted-foreground sm:text-lg">
+            <p className="body-large mt-6 max-w-3xl text-white/72">
               Exploro problemas reales mediante software, automatización,
               inteligencia artificial y arquitectura de sistemas.
             </p>
-          </div>
+          </Reveal>
 
           <div
-            className="mt-10 flex flex-wrap gap-2"
+            className="relative mt-10 flex flex-wrap gap-2"
             aria-label="Filtros de proyectos"
           >
             {projectFilters.map((filter) => (
@@ -77,8 +80,8 @@ function ProjectsPage() {
                 className={cn(
                   "min-h-11 rounded-md border px-4 py-2 text-sm font-medium transition-colors",
                   activeFilter === filter
-                    ? "border-[color:var(--navy)] bg-[color:var(--navy)] text-[color:var(--navy-foreground)]"
-                    : "border-border bg-card text-foreground hover:bg-secondary",
+                    ? "border-white bg-white text-[color:var(--navy-950)]"
+                    : "border-white/12 bg-white/[0.06] text-white/72 hover:bg-white/[0.12] hover:text-white",
                 )}
               >
                 {filter}
@@ -86,9 +89,11 @@ function ProjectsPage() {
             ))}
           </div>
 
-          <div className="mt-12 grid gap-5 md:grid-cols-2">
+          <div className="relative mt-12 grid gap-5 md:grid-cols-2">
             {filteredProjects.map((project) => (
-              <ProjectCard key={project.slug} project={project} />
+              <Reveal key={project.slug} as="article">
+                <ProjectCard project={project} />
+              </Reveal>
             ))}
           </div>
         </Container>

@@ -34,6 +34,17 @@
   --color-ring: var(--ring);
   --color-ring-offset-background: var(--background);
   --color-navy: var(--navy);
+  --color-navy-950: var(--navy-950);
+  --color-navy-900: var(--navy-900);
+  --color-navy-800: var(--navy-800);
+  --color-blue-700: var(--blue-700);
+  --color-blue-600: var(--blue-600);
+  --color-blue-500: var(--blue-500);
+  --color-blue-400: var(--blue-400);
+  --color-cyan-400: var(--cyan-400);
+  --color-cyan-300: var(--cyan-300);
+  --color-warm-white: var(--warm-white);
+  --color-surface-blue: var(--surface-blue);
   --color-navy-foreground: var(--navy-foreground);
   --color-ink: var(--ink);
 
@@ -47,41 +58,56 @@
 }
 
 :root {
-  --radius: 0.75rem;
+  --radius: 0.68rem;
 
-  /* Warm white base */
-  --background: oklch(0.99 0.004 90);
-  --foreground: oklch(0.22 0.03 260);
+  --navy-950: #061321;
+  --navy-900: #081b2c;
+  --navy-800: #0b2942;
+  --blue-700: #1452cc;
+  --blue-600: #246bfd;
+  --blue-500: #3b82f6;
+  --blue-400: #60a5fa;
+  --cyan-400: #67e8f9;
+  --cyan-300: #a5f3fc;
+  --warm-white: #f8f8f5;
+  --surface: #ffffff;
+  --surface-blue: #eff6ff;
+  --surface-dark: #0a1d30;
+  --text-main: #071523;
+  --text-muted: #5b6775;
+  --border-soft: rgba(7, 21, 35, 0.1);
 
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.22 0.03 260);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.22 0.03 260);
+  --background: var(--warm-white);
+  --foreground: var(--text-main);
 
-  /* Deep navy as primary */
-  --primary: oklch(0.26 0.06 260);
-  --primary-foreground: oklch(0.985 0.003 90);
+  --card: var(--surface);
+  --card-foreground: var(--text-main);
+  --popover: var(--surface);
+  --popover-foreground: var(--text-main);
 
-  --secondary: oklch(0.96 0.008 250);
-  --secondary-foreground: oklch(0.26 0.06 260);
+  --primary: var(--navy-900);
+  --primary-foreground: #f7fbff;
 
-  --muted: oklch(0.965 0.006 250);
-  --muted-foreground: oklch(0.5 0.02 260);
+  --secondary: var(--surface-blue);
+  --secondary-foreground: var(--navy-900);
 
-  --accent: oklch(0.55 0.14 255);
-  --accent-foreground: oklch(0.985 0.003 90);
+  --muted: #edf2f7;
+  --muted-foreground: var(--text-muted);
 
-  --destructive: oklch(0.55 0.22 27);
-  --destructive-foreground: oklch(0.985 0.003 90);
+  --accent: var(--blue-600);
+  --accent-foreground: #f7fbff;
 
-  --border: oklch(0.92 0.008 260);
-  --border-strong: oklch(0.85 0.01 260);
-  --input: oklch(0.92 0.008 260);
-  --ring: oklch(0.55 0.14 255);
+  --destructive: #c2410c;
+  --destructive-foreground: #fff7ed;
 
-  --navy: oklch(0.22 0.05 260);
-  --navy-foreground: oklch(0.985 0.003 90);
-  --ink: oklch(0.16 0.03 260);
+  --border: rgba(7, 21, 35, 0.1);
+  --border-strong: rgba(7, 21, 35, 0.22);
+  --input: rgba(7, 21, 35, 0.12);
+  --ring: var(--blue-500);
+
+  --navy: var(--navy-900);
+  --navy-foreground: #f7fbff;
+  --ink: var(--navy-950);
 }
 
 @layer base {
@@ -147,6 +173,143 @@
 }
 
 @layer utilities {
+  .section-title {
+    font-size: clamp(2.4rem, 4.5vw, 4.8rem);
+    line-height: 0.98;
+    letter-spacing: 0;
+  }
+
+  .hero-title {
+    font-size: clamp(3rem, 12.4vw, 6.8rem);
+    line-height: 0.92;
+    letter-spacing: 0;
+  }
+
+  @media (min-width: 768px) {
+    .hero-title {
+      font-size: clamp(3.4rem, 5.8vw, 6.4rem);
+    }
+  }
+
+  .project-title {
+    font-size: clamp(2rem, 3.5vw, 4rem);
+    line-height: 1;
+    letter-spacing: 0;
+  }
+
+  .body-large {
+    font-size: clamp(1.08rem, 1.4vw, 1.3rem);
+    line-height: 1.65;
+  }
+
+  .technical-grid {
+    background-image:
+      linear-gradient(to right, rgba(96, 165, 250, 0.08) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(96, 165, 250, 0.08) 1px, transparent 1px);
+    background-size: 34px 34px;
+    mask-image: radial-gradient(circle at center, black 0%, transparent 78%);
+  }
+
+  .technical-grid-dark {
+    background-image:
+      linear-gradient(
+        to right,
+        rgba(165, 243, 252, 0.085) 1px,
+        transparent 1px
+      ),
+      linear-gradient(to bottom, rgba(96, 165, 250, 0.075) 1px, transparent 1px);
+  }
+
+  .technical-grid-light {
+    background-image:
+      linear-gradient(to right, rgba(20, 82, 204, 0.075) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(20, 82, 204, 0.055) 1px, transparent 1px);
+  }
+
+  .premium-dark {
+    background:
+      radial-gradient(
+        circle at 18% 18%,
+        rgba(36, 107, 253, 0.2),
+        transparent 30%
+      ),
+      radial-gradient(
+        circle at 80% 12%,
+        rgba(103, 232, 249, 0.11),
+        transparent 26%
+      ),
+      linear-gradient(
+        135deg,
+        var(--navy-950),
+        var(--navy-900) 52%,
+        var(--navy-800)
+      );
+  }
+
+  .premium-border {
+    border: 1px solid rgba(255, 255, 255, 0.11);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.08),
+      0 24px 70px -46px rgba(6, 19, 33, 0.7);
+  }
+
+  .flow-line {
+    position: absolute;
+    height: 1px;
+    transform-origin: left;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(103, 232, 249, 0.55),
+      transparent
+    );
+  }
+
+  .node-pulse {
+    position: relative;
+  }
+
+  .node-pulse::after {
+    content: "";
+    position: absolute;
+    inset: -8px;
+    border: 1px solid rgba(103, 232, 249, 0.42);
+    border-radius: inherit;
+    animation: node-pulse 2.8s ease-out infinite;
+  }
+
+  .lift-card {
+    transition:
+      transform 260ms ease,
+      border-color 260ms ease,
+      background-color 260ms ease,
+      box-shadow 260ms ease;
+  }
+
+  .lift-card:hover {
+    transform: translateY(-4px);
+  }
+
+  .glow-on-hover {
+    position: relative;
+  }
+
+  .glow-on-hover::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 260ms ease;
+    box-shadow: inset 0 0 0 1px rgba(96, 165, 250, 0.42);
+  }
+
+  .glow-on-hover:hover::before,
+  .glow-on-hover:focus-within::before {
+    opacity: 1;
+  }
+
   .skip-link {
     position: fixed;
     left: 1rem;
@@ -166,6 +329,27 @@
 
   .skip-link:focus {
     transform: translateY(0);
+  }
+}
+
+@keyframes node-pulse {
+  0% {
+    opacity: 0.8;
+    transform: scale(0.72);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.35);
+  }
+}
+
+@keyframes soft-float {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -8px, 0);
   }
 }
 

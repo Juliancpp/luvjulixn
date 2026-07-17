@@ -34,6 +34,7 @@ export const SITE_CONFIG = {
   instagram: "https://www.instagram.com/luvjulixn/",
   instagramHandle: "@luvjulixn",
   repository: "https://github.com/Juliancpp/luvjulixn",
+  brandMark: "/images/julian-diaz-logo.png",
   profileImage: "/images/julian-diaz.jpg",
   profileImageWebp: "/images/julian-diaz.webp",
   navigation: [

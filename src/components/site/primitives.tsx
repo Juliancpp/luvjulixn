@@ -33,13 +33,11 @@ export function SectionHeader({
       )}
     >
       {eyebrow ? <p className="eyebrow">{eyebrow}</p> : null}
-      <h2 className="mt-4 text-3xl font-semibold text-foreground sm:text-4xl md:text-[2.75rem] md:leading-[1.1]">
+      <h2 className="section-title mt-5 font-display font-semibold text-foreground">
         {title}
       </h2>
       {description ? (
-        <p className="mt-4 text-base text-muted-foreground sm:text-lg">
-          {description}
-        </p>
+        <p className="body-large mt-5 text-muted-foreground">{description}</p>
       ) : null}
     </div>
   );

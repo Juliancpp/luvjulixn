@@ -1,6 +1,8 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { ArrowLeft, ArrowUpRight, MessageCircle } from "lucide-react";
 import { ProjectCard } from "@/components/site/ProjectCard";
+import { ProjectVisual } from "@/components/site/ProjectVisual";
+import { Reveal } from "@/components/site/Reveal";
 import { Container } from "@/components/site/primitives";
 import { createWhatsAppUrl } from "@/lib/contact";
 import {
@@ -36,19 +38,21 @@ function ProjectNotFound() {
       tabIndex={-1}
       className="min-h-screen bg-background focus:outline-none"
     >
-      <Container className="py-32 text-center">
-        <p className="eyebrow">Proyecto</p>
-        <h1 className="mt-4 text-3xl font-semibold text-foreground">
-          Este proyecto no existe.
-        </h1>
-        <Link
-          to="/proyectos"
-          className="mt-6 inline-flex min-h-11 items-center gap-2 rounded-md border border-border bg-card px-4 py-2 text-sm font-medium text-foreground hover:bg-secondary"
-        >
-          <ArrowLeft className="h-4 w-4" aria-hidden />
-          Volver a proyectos
-        </Link>
-      </Container>
+      <section className="premium-dark -mt-16 py-32 text-center text-white">
+        <Container>
+          <p className="eyebrow text-white/62">Proyecto</p>
+          <h1 className="mt-4 text-3xl font-semibold text-white">
+            Este proyecto no existe.
+          </h1>
+          <Link
+            to="/proyectos"
+            className="mt-6 inline-flex min-h-11 items-center gap-2 rounded-md border border-white/14 bg-white/[0.06] px-4 py-2 text-sm font-medium text-white hover:bg-white/[0.12]"
+          >
+            <ArrowLeft className="h-4 w-4" aria-hidden />
+            Volver a proyectos
+          </Link>
+        </Container>
+      </section>
     </main>
   );
 }
@@ -226,37 +230,50 @@ function ProjectDetail() {
       tabIndex={-1}
       className="min-h-screen bg-background focus:outline-none"
     >
-      <section className="pt-16 pb-20 md:pt-24 md:pb-28">
+      <section className="premium-dark relative -mt-16 overflow-hidden pt-32 pb-20 text-white md:pt-36 md:pb-24">
+        <div className="technical-grid technical-grid-dark absolute inset-0 opacity-50" />
+        <div className="absolute right-[8%] top-[18%] h-72 w-72 rounded-full bg-[color:var(--blue-600)]/18 blur-3xl" />
         <Container>
-          <Link
-            to="/proyectos"
-            className="inline-flex min-h-11 items-center gap-2 rounded-md text-sm text-muted-foreground hover:text-foreground"
-          >
-            <ArrowLeft className="h-4 w-4" aria-hidden />
-            Volver a proyectos
-          </Link>
+          <div className="relative grid gap-10 lg:grid-cols-[1fr_0.85fr] lg:items-center">
+            <Reveal>
+              <Link
+                to="/proyectos"
+                className="inline-flex min-h-11 items-center gap-2 rounded-md text-sm font-medium text-white/62 hover:text-white"
+              >
+                <ArrowLeft className="h-4 w-4" aria-hidden />
+                Volver a proyectos
+              </Link>
 
-          <div className="mt-8 flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
-            <span className="rounded-md bg-secondary px-2.5 py-1 font-medium text-foreground">
-              {project.category}
-            </span>
-            <span className="rounded-md border border-border px-2.5 py-1">
-              {formatProjectType(project.type)}
-            </span>
-            {project.status ? (
-              <span className="rounded-md border border-border px-2.5 py-1">
-                {project.status}
-              </span>
-            ) : null}
+              <div className="mt-8 flex flex-wrap items-center gap-2 text-xs text-white/64">
+                <span className="rounded-md bg-white/10 px-2.5 py-1 font-semibold text-white">
+                  {project.category}
+                </span>
+                <span className="rounded-md border border-white/12 px-2.5 py-1">
+                  {formatProjectType(project.type)}
+                </span>
+                {project.status ? (
+                  <span className="rounded-md border border-white/12 px-2.5 py-1">
+                    {project.status}
+                  </span>
+                ) : null}
+              </div>
+
+              <h1 className="project-title mt-6 max-w-4xl font-display font-semibold text-white">
+                {project.title}
+              </h1>
+              <p className="body-large mt-6 max-w-3xl text-white/72">
+                {project.shortDescription}
+              </p>
+            </Reveal>
+            <Reveal delay={0.12}>
+              <ProjectVisual project={project} tone="dark" />
+            </Reveal>
           </div>
+        </Container>
+      </section>
 
-          <h1 className="mt-5 max-w-4xl font-display text-4xl font-semibold leading-tight text-foreground sm:text-5xl">
-            {project.title}
-          </h1>
-          <p className="mt-5 max-w-3xl text-base leading-relaxed text-muted-foreground sm:text-lg">
-            {project.shortDescription}
-          </p>
-
+      <section className="py-16 md:py-20">
+        <Container>
           <div className="mt-14 grid gap-12 lg:grid-cols-[1.35fr_0.65fr]">
             <article className="space-y-12">
               <TextSection
@@ -291,9 +308,10 @@ function ProjectDetail() {
             <SummaryAside project={project} />
           </div>
 
-          <section className="mt-20 bg-[color:var(--navy)] px-5 py-10 text-[color:var(--navy-foreground)] sm:px-8">
+          <section className="premium-dark relative mt-20 overflow-hidden rounded-2xl px-5 py-10 text-white sm:px-8">
+            <div className="technical-grid technical-grid-dark absolute inset-0 opacity-50" />
             <div className="grid gap-6 md:grid-cols-[1fr_auto] md:items-center">
-              <div>
+              <div className="relative">
                 <p className="eyebrow text-white/70">Conversemos</p>
                 <h2 className="mt-3 font-display text-2xl font-semibold">
                   ¿Un problema parecido en tu negocio?
@@ -308,7 +326,7 @@ function ProjectDetail() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={`Conversar por WhatsApp sobre el proyecto ${project.title}`}
-                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-md bg-white px-5 py-3 text-sm font-medium text-[color:var(--navy)] transition-transform hover:-translate-y-px"
+                className="relative inline-flex min-h-12 items-center justify-center gap-2 rounded-md bg-white px-5 py-3 text-sm font-semibold text-[color:var(--navy-950)] transition-transform hover:-translate-y-px"
               >
                 <MessageCircle className="h-4 w-4" aria-hidden />
                 Cuéntame tu problema
@@ -321,7 +339,9 @@ function ProjectDetail() {
               <p className="eyebrow">Otros proyectos</p>
               <div className="mt-6 grid gap-5 md:grid-cols-2">
                 {others.map((candidate) => (
-                  <ProjectCard key={candidate.slug} project={candidate} />
+                  <Reveal key={candidate.slug} as="article">
+                    <ProjectCard project={candidate} />
+                  </Reveal>
                 ))}
               </div>
             </section>
