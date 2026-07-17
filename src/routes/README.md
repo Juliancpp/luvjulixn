@@ -1,9 +1,9 @@
 # Routes
 
-TanStack Start uses **file-based routing**. Every `.tsx` file in this directory
-defines a route. Do **not** create `src/pages/`, `src/routes/_app/index.tsx`, or
-`app/layout.tsx` — those are Next.js / Remix conventions. The only root layout
-is `src/routes/__root.tsx`.
+TanStack Router usa **file-based routing**. Cada archivo `.tsx` en este
+directorio define una ruta. No crees `src/pages/`, `src/routes/_app/index.tsx`
+ni `app/layout.tsx`; esas son convenciones de otros frameworks. El único layout
+raíz es `src/routes/__root.tsx`.
 
 ## Conventions
 

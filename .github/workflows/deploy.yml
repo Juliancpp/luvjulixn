@@ -19,7 +19,7 @@ jobs:
   build:
     runs-on: ubuntu-latest
     env:
-      VITE_BASE_PATH: ${{ vars.VITE_BASE_PATH || format('/{0}/', github.event.repository.name) }}
+      CONFIGURED_VITE_BASE_PATH: ${{ vars.VITE_BASE_PATH }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -33,11 +33,34 @@ jobs:
       - name: Setup Pages
         uses: actions/configure-pages@v5
 
+      - name: Resolve Vite base path
+        id: base-path
+        shell: bash
+        run: |
+          if [ -n "$CONFIGURED_VITE_BASE_PATH" ]; then
+            base_path="$CONFIGURED_VITE_BASE_PATH"
+          else
+            base_path="/"
+          fi
+
+          if [[ "$base_path" != /* ]]; then
+            base_path="/$base_path"
+          fi
+
+          if [[ "$base_path" != */ ]]; then
+            base_path="$base_path/"
+          fi
+
+          echo "VITE_BASE_PATH=$base_path" >> "$GITHUB_ENV"
+          echo "base_path=$base_path" >> "$GITHUB_OUTPUT"
+
       - name: Install dependencies
         run: npm ci
 
       - name: Build
         run: npm run build
+        env:
+          VITE_BASE_PATH: ${{ steps.base-path.outputs.base_path }}
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3

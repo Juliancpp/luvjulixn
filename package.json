@@ -1,6 +1,12 @@
 {
   "name": "juliandiaz-site",
   "private": true,
+  "homepage": "https://luvjulixn.com",
+  "author": "Julián Díaz",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Juliancpp/luvjulixn"
+  },
   "sideEffects": [
     "**/*.css"
   ],

@@ -217,7 +217,7 @@ export const ABOUT_CONTENT = {
     "Por eso, mi enfoque no comienza con una tecnología. Comienza entendiendo cómo funciona el negocio, qué está limitando su operación y qué solución puede generar un cambio real.",
   ],
   complementary:
-    "Trabajo con backend, desarrollo web, automatización, inteligencia artificial y sistemas Linux, seleccionando las herramientas según las necesidades de cada proyecto.",
+    "Trabajo con backend, desarrollo web, automatización, inteligencia artificial y sistemas Linux, seleccionando las herramientas según las necesidades reales de cada proyecto.",
 };
 
 export const CONTACT_REASONS = [

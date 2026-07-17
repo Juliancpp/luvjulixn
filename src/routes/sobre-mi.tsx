@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { ArrowUpRight, MessageCircle, Settings2 } from "lucide-react";
+import { ArrowUpRight, MessageCircle } from "lucide-react";
+import { PersonalPhoto } from "@/components/site/PersonalPhoto";
 import { Container } from "@/components/site/primitives";
 import { ABOUT_CONTENT, ABOUT_SIGNALS } from "@/lib/content";
 import { createWhatsAppUrl } from "@/lib/contact";
@@ -23,15 +24,18 @@ function AboutPage() {
   const whatsappUrl = createWhatsAppUrl();
 
   return (
-    <main id="contenido" className="min-h-screen bg-background">
+    <main
+      id="contenido"
+      tabIndex={-1}
+      className="min-h-screen bg-background focus:outline-none"
+    >
       <section className="pt-16 pb-20 md:pt-24 md:pb-28">
         <Container>
           <div className="grid items-center gap-12 lg:grid-cols-[0.9fr_1.1fr]">
             <div>
               <p className="eyebrow">Sobre mí</p>
               <h1 className="mt-4 font-display text-4xl font-semibold leading-tight text-foreground sm:text-5xl">
-                Soy Julián Díaz, ingeniero de software enfocado en sistemas que
-                dan claridad.
+                Ingeniería con propósito, claridad y visión de largo plazo.
               </h1>
               <div className="mt-6 space-y-4 text-base leading-relaxed text-muted-foreground sm:text-lg">
                 {ABOUT_CONTENT.main.map((paragraph) => (
@@ -39,6 +43,10 @@ function AboutPage() {
                 ))}
                 <p>{ABOUT_CONTENT.complementary}</p>
               </div>
+              <blockquote className="mt-8 border-l-2 border-[color:var(--navy)] pl-5 font-display text-2xl font-semibold leading-snug text-[color:var(--navy)]">
+                “Cada línea de lo que hacemos es para mejorar la vida de
+                alguien, en algún lugar.”
+              </blockquote>
               <div className="mt-8 flex flex-wrap gap-3">
                 <a
                   href={whatsappUrl}
@@ -61,18 +69,12 @@ function AboutPage() {
             </div>
 
             <div>
-              <div className="relative mx-auto aspect-[4/5] w-full max-w-sm overflow-hidden rounded-lg border border-border bg-card">
-                <div className="absolute inset-0 grid place-items-center">
-                  <div className="text-center">
-                    <div className="mx-auto grid h-16 w-16 place-items-center rounded-md bg-secondary text-[color:var(--navy)]">
-                      <Settings2 className="h-6 w-6" aria-hidden />
-                    </div>
-                    <p className="mt-4 text-xs uppercase text-muted-foreground">
-                      Fotografía por añadir
-                    </p>
-                  </div>
-                </div>
-              </div>
+              <PersonalPhoto
+                className="mx-auto aspect-[3/4] w-full max-w-[520px] border border-border bg-card"
+                imageClassName="object-[58%_35%]"
+                loading="eager"
+                sizes="(min-width: 1024px) 42vw, 100vw"
+              />
             </div>
           </div>
 

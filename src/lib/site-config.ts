@@ -1,9 +1,10 @@
 import { CONTACT } from "./contact";
+import type { HomeSectionId } from "./section-navigation";
 
 export type NavigationItem = {
   label: string;
   path: string;
-  hash?: string;
+  hash?: HomeSectionId;
 };
 
 const basePath = (import.meta.env.BASE_URL || "/").endsWith("/")
@@ -14,6 +15,8 @@ export const SITE_CONFIG = {
   name: "Julián Díaz",
   initials: "JD",
   slogan: "Building Better Business Systems",
+  domain: "luvjulixn.com",
+  siteUrl: "https://luvjulixn.com",
   description:
     "Ingeniería de software, automatización e inteligencia artificial para ayudar a pequeñas y medianas empresas a operar con mayor claridad, control y eficiencia.",
   positioning:
@@ -23,13 +26,16 @@ export const SITE_CONFIG = {
   workPrinciple:
     "Primero entiendo el problema. Después diseño la solución tecnológica adecuada.",
   contact: CONTACT,
+  email: "julian@luvjulixn.com",
+  github: "https://github.com/Juliancpp",
+  githubHandle: "Juliancpp",
+  linkedin: "https://www.linkedin.com/in/julian-diaz-672321174/",
+  linkedinLabel: "Julián Díaz",
   instagram: "https://www.instagram.com/luvjulixn/",
-  // TODO: Agregar la URL oficial de GitHub cuando Julián la confirme.
-  github: "",
-  // TODO: Agregar la URL oficial de LinkedIn cuando Julián la confirme.
-  linkedin: "",
-  // TODO: Agregar un correo solo cuando Julián confirme una dirección pública.
-  email: "",
+  instagramHandle: "@luvjulixn",
+  repository: "https://github.com/Juliancpp/luvjulixn",
+  profileImage: "/images/julian-diaz.jpg",
+  profileImageWebp: "/images/julian-diaz.webp",
   navigation: [
     { label: "Inicio", path: "/", hash: "inicio" },
     { label: "Soluciones", path: "/", hash: "soluciones" },
@@ -42,15 +48,24 @@ export const SITE_CONFIG = {
     title: "Julián Díaz | Soluciones digitales para empresas",
     description:
       "Ingeniería de software, automatización e inteligencia artificial para ayudar a pequeñas y medianas empresas a operar con mayor claridad, control y eficiencia.",
-    ogImage: "/og-image.svg",
+    ogImage: "https://luvjulixn.com/og-image.svg",
     themeColor: "#17213a",
   },
 };
 
+export function createSiteUrl(path = "/") {
+  const normalizedPath = path.startsWith("/") ? path : `/${path}`;
+  return `${SITE_CONFIG.siteUrl}${normalizedPath}`;
+}
+
 export function createRouteHref(path = "/", hash?: string) {
   const normalizedPath = path.startsWith("/") ? path : `/${path}`;
-  const routeHash = hash ? `#${hash}` : "";
-  return `${basePath}#${normalizedPath}${routeHash}`;
+  const normalizedRoute =
+    normalizedPath === "/" && hash
+      ? `/?seccion=${encodeURIComponent(hash)}`
+      : normalizedPath;
+
+  return `${basePath}#${normalizedRoute}`;
 }
 
 export function createAssetHref(path: string) {

@@ -31,7 +31,11 @@ export const Route = createFileRoute("/proyectos/$slug")({
 
 function ProjectNotFound() {
   return (
-    <main id="contenido" className="min-h-screen bg-background">
+    <main
+      id="contenido"
+      tabIndex={-1}
+      className="min-h-screen bg-background focus:outline-none"
+    >
       <Container className="py-32 text-center">
         <p className="eyebrow">Proyecto</p>
         <h1 className="mt-4 text-3xl font-semibold text-foreground">
@@ -217,7 +221,11 @@ function ProjectDetail() {
   const whatsappUrl = createWhatsAppUrl(whatsappMessage);
 
   return (
-    <main id="contenido" className="min-h-screen bg-background">
+    <main
+      id="contenido"
+      tabIndex={-1}
+      className="min-h-screen bg-background focus:outline-none"
+    >
       <section className="pt-16 pb-20 md:pt-24 md:pb-28">
         <Container>
           <Link

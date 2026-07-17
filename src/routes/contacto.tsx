@@ -1,15 +1,16 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { ArrowUpRight, MessageCircle } from "lucide-react";
+import {
+  ArrowUpRight,
+  Github,
+  Instagram,
+  Linkedin,
+  Mail,
+  MessageCircle,
+} from "lucide-react";
 import { Container } from "@/components/site/primitives";
 import { CONTACT_REASONS } from "@/lib/content";
 import { createWhatsAppUrl } from "@/lib/contact";
 import { SITE_CONFIG } from "@/lib/site-config";
-
-const socialLinks = [
-  { label: "LinkedIn", href: SITE_CONFIG.linkedin },
-  { label: "GitHub", href: SITE_CONFIG.github },
-  { label: "Instagram", href: SITE_CONFIG.instagram },
-].filter((link) => link.href);
 
 export const Route = createFileRoute("/contacto")({
   head: () => ({
@@ -27,9 +28,43 @@ export const Route = createFileRoute("/contacto")({
 
 function ContactPage() {
   const whatsappUrl = createWhatsAppUrl();
+  const channels = [
+    {
+      label: "Correo",
+      value: SITE_CONFIG.email,
+      href: `mailto:${SITE_CONFIG.email}`,
+      icon: Mail,
+      external: false,
+    },
+    {
+      label: "LinkedIn",
+      value: SITE_CONFIG.linkedinLabel,
+      href: SITE_CONFIG.linkedin,
+      icon: Linkedin,
+      external: true,
+    },
+    {
+      label: "Instagram",
+      value: SITE_CONFIG.instagramHandle,
+      href: SITE_CONFIG.instagram,
+      icon: Instagram,
+      external: true,
+    },
+    {
+      label: "GitHub",
+      value: SITE_CONFIG.githubHandle,
+      href: SITE_CONFIG.github,
+      icon: Github,
+      external: true,
+    },
+  ];
 
   return (
-    <main id="contenido" className="min-h-screen bg-background">
+    <main
+      id="contenido"
+      tabIndex={-1}
+      className="min-h-screen bg-background focus:outline-none"
+    >
       <section className="pt-16 pb-20 md:pt-24 md:pb-28">
         <Container>
           <div className="grid gap-12 lg:grid-cols-[1.05fr_0.95fr]">
@@ -84,26 +119,43 @@ function ContactPage() {
                   </li>
                 ))}
               </ul>
-              {socialLinks.length > 0 ? (
-                <div className="mt-8 border-t border-border pt-6">
-                  <p className="eyebrow">Redes</p>
-                  <ul className="mt-4 space-y-2 text-sm">
-                    {socialLinks.map((link) => (
-                      <li key={link.label}>
-                        <a
-                          href={link.href}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1.5 text-foreground hover:underline"
-                        >
-                          {link.label}
-                          <ArrowUpRight className="h-3.5 w-3.5" aria-hidden />
-                        </a>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              ) : null}
+              <div className="mt-8 border-t border-border pt-6">
+                <p className="eyebrow">Canales secundarios</p>
+                <ul className="mt-4 grid gap-3 text-sm">
+                  {channels.map((channel) => (
+                    <li key={channel.label}>
+                      <a
+                        href={channel.href}
+                        target={channel.external ? "_blank" : undefined}
+                        rel={
+                          channel.external ? "noopener noreferrer" : undefined
+                        }
+                        aria-label={`${channel.label}: ${channel.value}`}
+                        className="flex min-h-11 items-center justify-between gap-4 rounded-md border border-border bg-background px-3 py-2 text-foreground transition-colors hover:bg-secondary"
+                      >
+                        <span className="flex items-center gap-3">
+                          <channel.icon
+                            className="h-4 w-4 text-[color:var(--navy)]"
+                            aria-hidden
+                          />
+                          <span>
+                            <span className="block text-xs text-muted-foreground">
+                              {channel.label}
+                            </span>
+                            <span className="font-medium">{channel.value}</span>
+                          </span>
+                        </span>
+                        {channel.external ? (
+                          <ArrowUpRight
+                            className="h-3.5 w-3.5 text-muted-foreground"
+                            aria-hidden
+                          />
+                        ) : null}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             </aside>
           </div>
         </Container>

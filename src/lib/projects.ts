@@ -38,7 +38,7 @@ export interface Project {
 
 export const projects: Project[] = [
   {
-    slug: "deteccion-control-vehicular",
+    slug: "sistema-inteligente-deteccion-control-vehicular",
     title: "Sistema inteligente de detección y control vehicular",
     shortDescription:
       "Sistema orientado a reconocer eventos vehiculares y apoyar el control operativo mediante análisis visual.",
@@ -90,7 +90,7 @@ export const projects: Project[] = [
     filters: ["Inteligencia artificial", "Automatización", "Académicos"],
   },
   {
-    slug: "fundacion-adopcion-animal",
+    slug: "plataforma-digital-fundacion-adopcion-animal",
     title: "Plataforma digital para fundación y adopción animal",
     shortDescription:
       "Plataforma pensada para ordenar información, visibilizar casos y facilitar procesos de adopción responsable.",
@@ -181,7 +181,7 @@ export const projects: Project[] = [
     filters: ["Software empresarial", "Automatización", "Académicos"],
   },
   {
-    slug: "gestion-eventos",
+    slug: "plataforma-gestion-eventos",
     title: "Plataforma de gestión para eventos",
     shortDescription:
       "Sistema orientado a ordenar información, participantes y procesos asociados a la organización de eventos.",

@@ -2,12 +2,26 @@
 
 Sitio profesional estático de Julián Díaz, enfocado en software a medida, automatización, inteligencia artificial aplicada, backend, sistemas web y Linux para pequeñas y medianas empresas.
 
+Dominio oficial: `https://luvjulixn.com`
+
+## Datos oficiales
+
+- Nombre: Julián Díaz
+- Slogan: Building Better Business Systems
+- Repositorio: `https://github.com/Juliancpp/luvjulixn`
+- GitHub: `https://github.com/Juliancpp`
+- LinkedIn: `https://www.linkedin.com/in/julian-diaz-672321174/`
+- Instagram: `https://www.instagram.com/luvjulixn/`
+- Correo: `julian@luvjulixn.com`
+
+Estos datos se centralizan en `src/lib/site-config.ts`. Los datos de WhatsApp y el mensaje predeterminado se gestionan en `src/lib/contact.ts`.
+
 ## Stack
 
 - React 19
 - TypeScript
 - Vite
-- TanStack Router con rutas hash para GitHub Pages
+- TanStack Router con Hash Router
 - Tailwind CSS 4
 - Framer Motion
 - Lucide React
@@ -24,27 +38,29 @@ npm ci
 npm run dev
 ```
 
-La aplicación usa hash routing. Las rutas locales funcionan como:
+Rutas principales:
 
 - `/#/`
 - `/#/proyectos`
-- `/#/proyectos/deteccion-control-vehicular`
+- `/#/proyectos/sistema-inteligente-deteccion-control-vehicular`
+- `/#/proyectos/plataforma-digital-fundacion-adopcion-animal`
+- `/#/proyectos/sistema-firma-digital`
+- `/#/proyectos/plataforma-gestion-eventos`
 - `/#/sobre-mi`
 - `/#/contacto`
 
-## Build
+Las secciones internas de Inicio usan búsquedas dentro del hash para evitar conflictos con TanStack Router:
 
-```bash
-npm run build
-```
-
-El build genera la carpeta `dist`, lista para GitHub Pages.
+- `/#/?seccion=inicio`
+- `/#/?seccion=soluciones`
+- `/#/?seccion=como-trabajo`
 
 ## Validación
 
 ```bash
 npm run typecheck
 npm run lint
+npm run build
 ```
 
 ## Estructura básica
@@ -54,9 +70,11 @@ npm run lint
 - `src/components/ui/`: componentes UI base.
 - `src/lib/projects.ts`: proyectos y casos de estudio.
 - `src/lib/contact.ts`: WhatsApp y mensaje predeterminado.
-- `src/lib/site-config.ts`: configuración global del sitio, navegación, SEO base y redes.
+- `src/lib/site-config.ts`: configuración global, redes, dominio, SEO base e imagen personal.
 - `src/lib/content.ts`: contenido editorial reutilizable.
 - `src/styles.css`: tokens visuales, Tailwind y estilos globales.
+- `public/images/julian-diaz.jpg`: fotografía oficial.
+- `public/images/julian-diaz.webp`: versión WebP optimizada.
 
 ## Editar proyectos
 
@@ -64,72 +82,71 @@ Los proyectos viven en `src/lib/projects.ts`. Cada proyecto puede incluir proble
 
 No agregues clientes, métricas o testimonios sin datos confirmados.
 
-## Editar enlaces sociales
+## Fotografía
 
-Los enlaces globales están en `src/lib/site-config.ts`.
-
-Pendientes por confirmar:
-
-- GitHub
-- LinkedIn
-- Correo público
-- URL canónica final del sitio
-
-Los enlaces vacíos no se renderizan.
-
-## Modificar WhatsApp
-
-El número y mensaje base están en `src/lib/contact.ts`.
-
-Número actual:
-
-```ts
-593962927245;
-```
-
-Mensaje actual:
+La fotografía oficial está en:
 
 ```txt
-Hola Julián, visité tu sitio web y me gustaría conversar sobre una solución tecnológica para mi negocio.
+public/images/julian-diaz.jpg
+public/images/julian-diaz.webp
 ```
 
-Todos los CTAs de WhatsApp usan `createWhatsAppUrl()`.
+Para reemplazarla, conserva los mismos nombres de archivo o actualiza `profileImage` y `profileImageWebp` en `src/lib/site-config.ts`. Mantén un `alt` descriptivo y evita usar la imagen como fondo para no perder semántica.
 
-## GitHub Pages
+## GitHub Pages y dominio
 
-El sitio usa Vite `base` desde la variable:
+El sitio final se publicará en:
 
-```bash
-VITE_BASE_PATH=/NOMBRE-DEL-REPOSITORIO/
+```txt
+https://luvjulixn.com
 ```
 
-Para un dominio personalizado:
+Para dominio personalizado, el build debe usar:
 
 ```bash
 VITE_BASE_PATH=/
 ```
 
-El workflow `.github/workflows/deploy.yml` usa `npm ci`, ejecuta `npm run build`, sube `dist` como artefacto de Pages y despliega con `actions/deploy-pages`.
+El workflow `.github/workflows/deploy.yml` usa `/` como base por defecto. La variable de repositorio `VITE_BASE_PATH` permite sobrescribir ese valor si se necesita una publicación temporal.
 
-Si publicas en GitHub Pages de repositorio, configura la variable del repositorio `VITE_BASE_PATH` si necesitas sobrescribir el valor automático.
+Para publicar temporalmente en GitHub Pages sin dominio personalizado:
 
-## Dominio personalizado
+```bash
+VITE_BASE_PATH=/luvjulixn/
+```
 
-Cuando exista un dominio confirmado:
+La configuración del dominio debe completarse en GitHub:
 
-1. Configura GitHub Pages con el dominio.
-2. Define `VITE_BASE_PATH=/`.
-3. Agrega el dominio canónico definitivo en `index.html` o en una configuración de build documentada.
-4. Si corresponde, agrega `public/CNAME`.
+1. Ir a `Settings > Pages`.
+2. Seleccionar despliegue mediante GitHub Actions.
+3. Configurar `luvjulixn.com` como custom domain.
+4. Verificar DNS del dominio.
+5. Mantener `VITE_BASE_PATH=/` para producción.
 
-## Fotografía
+El archivo `public/CNAME` incluye `luvjulixn.com`, pero la configuración desde GitHub Settings sigue siendo necesaria.
 
-Actualmente existe un placeholder elegante. Reemplaza el bloque visual en:
+## SEO estático
 
-- `src/routes/index.tsx`
-- `src/routes/sobre-mi.tsx`
+El sitio mantiene en `index.html`:
 
-Cuando exista una fotografía profesional, ubícala en `public/` y usa un `alt` descriptivo.
+- `html lang="es"`
+- título y descripción oficiales;
+- canonical `https://luvjulixn.com/`;
+- Open Graph y Twitter card;
+- imagen OG temporal `https://luvjulixn.com/og-image.svg`;
+- JSON-LD `Person` con redes reales;
+- `robots.txt`;
+- `sitemap.xml`.
+
+Por usar Hash Router en GitHub Pages, los crawlers sociales normalmente leen los metadatos estáticos de `index.html`. Los títulos y descripciones cambian en el navegador al navegar por rutas, pero las previews sociales específicas por proyecto tienen esta limitación en un sitio estático con rutas hash.
+
+La imagen OG temporal debe reemplazarse posteriormente por:
+
+```txt
+public/og-image.png
+```
+
+Dimensiones recomendadas: `1200x630`.
 
 ## Tipografía
 
@@ -144,8 +161,6 @@ Cuando exista licencia de Satoshi, agrega los archivos de fuente y actualiza `--
 
 ## Pendientes
 
-- Confirmar URLs oficiales de GitHub y LinkedIn.
-- Confirmar correo público, si se desea mostrar uno.
-- Confirmar dominio final para canonical y Open Graph absoluto.
-- Reemplazar fotografía profesional.
+- Reemplazar `public/og-image.svg` por `public/og-image.png`.
+- Configurar DNS y custom domain en GitHub Pages.
 - Reemplazar o ampliar galería real de proyectos cuando existan imágenes confirmadas.

@@ -1,12 +1,13 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { useEffect } from "react";
 import {
   ArrowRight,
   ArrowUpRight,
   CheckCircle2,
   MessageCircle,
-  Settings2,
 } from "lucide-react";
 import { HeroVisual } from "@/components/site/HeroVisual";
+import { PersonalPhoto } from "@/components/site/PersonalPhoto";
 import { ProjectCard } from "@/components/site/ProjectCard";
 import { Container, SectionHeader } from "@/components/site/primitives";
 import {
@@ -20,9 +21,21 @@ import {
 } from "@/lib/content";
 import { createWhatsAppUrl } from "@/lib/contact";
 import { featuredProjects } from "@/lib/projects";
+import {
+  isHomeSectionId,
+  scrollToHomeSection,
+  type HomeSectionId,
+} from "@/lib/section-navigation";
 import { createRouteHref, SITE_CONFIG } from "@/lib/site-config";
 
+type HomeSearch = {
+  seccion?: HomeSectionId;
+};
+
 export const Route = createFileRoute("/")({
+  validateSearch: (search): HomeSearch => ({
+    seccion: isHomeSectionId(search.seccion) ? search.seccion : undefined,
+  }),
   head: () => ({
     meta: [
       { title: SITE_CONFIG.seo.title },
@@ -434,18 +447,11 @@ function AboutPreview() {
       <Container>
         <div className="grid items-center gap-12 lg:grid-cols-[0.85fr_1.15fr]">
           <div>
-            <div className="relative mx-auto aspect-[4/5] w-full max-w-sm overflow-hidden rounded-lg border border-border bg-card">
-              <div className="absolute inset-0 grid place-items-center">
-                <div className="text-center">
-                  <div className="mx-auto grid h-16 w-16 place-items-center rounded-md bg-secondary text-[color:var(--navy)]">
-                    <Settings2 className="h-6 w-6" aria-hidden />
-                  </div>
-                  <p className="mt-4 text-xs uppercase text-muted-foreground">
-                    Fotografía por añadir
-                  </p>
-                </div>
-              </div>
-            </div>
+            <PersonalPhoto
+              className="mx-auto aspect-[4/5] w-full max-w-[460px] border border-border bg-card"
+              imageClassName="object-[58%_35%]"
+              sizes="(min-width: 1024px) 38vw, 100vw"
+            />
           </div>
 
           <div>
@@ -513,8 +519,24 @@ function FinalCTA() {
 }
 
 function HomePage() {
+  const { seccion } = Route.useSearch();
+
+  useEffect(() => {
+    if (!seccion) return;
+
+    const frame = window.requestAnimationFrame(() => {
+      scrollToHomeSection(seccion);
+    });
+
+    return () => window.cancelAnimationFrame(frame);
+  }, [seccion]);
+
   return (
-    <main id="contenido" className="min-h-screen bg-background">
+    <main
+      id="contenido"
+      tabIndex={-1}
+      className="min-h-screen bg-background focus:outline-none"
+    >
       <Hero />
       <TrustBar />
       <FocusStatement />

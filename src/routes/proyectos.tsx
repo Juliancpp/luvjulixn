@@ -1,4 +1,8 @@
-import { createFileRoute } from "@tanstack/react-router";
+import {
+  Outlet,
+  createFileRoute,
+  useRouterState,
+} from "@tanstack/react-router";
 import { useMemo, useState } from "react";
 import { ProjectCard } from "@/components/site/ProjectCard";
 import { Container } from "@/components/site/primitives";
@@ -19,8 +23,20 @@ export const Route = createFileRoute("/proyectos")({
       },
     ],
   }),
-  component: ProjectsPage,
+  component: ProjectsRoute,
 });
+
+function ProjectsRoute() {
+  const pathname = useRouterState({
+    select: (state) => state.location.pathname,
+  });
+
+  if (pathname !== "/proyectos") {
+    return <Outlet />;
+  }
+
+  return <ProjectsPage />;
+}
 
 function ProjectsPage() {
   const [activeFilter, setActiveFilter] = useState<ActiveFilter>("Todos");
@@ -30,7 +46,11 @@ function ProjectsPage() {
   }, [activeFilter]);
 
   return (
-    <main id="contenido" className="min-h-screen bg-background">
+    <main
+      id="contenido"
+      tabIndex={-1}
+      className="min-h-screen bg-background focus:outline-none"
+    >
       <section className="pt-16 pb-20 md:pt-24 md:pb-28">
         <Container>
           <div className="max-w-3xl">
