@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
+  <title id="title">Julián Díaz</title>
+  <desc id="desc">Soluciones digitales para empresas</desc>
+  <rect width="1200" height="630" fill="#f8f7f2"/>
+  <rect x="80" y="80" width="1040" height="470" rx="18" fill="#ffffff" stroke="#d9dde6"/>
+  <rect x="130" y="130" width="82" height="82" rx="10" fill="#17213a"/>
+  <text x="171" y="181" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="28" font-weight="700" fill="#ffffff">JD</text>
+  <text x="130" y="280" font-family="Inter, Arial, sans-serif" font-size="24" font-weight="600" fill="#17213a">Julián Díaz</text>
+  <text x="130" y="335" font-family="Arial, sans-serif" font-size="56" font-weight="700" fill="#202636">Soluciones digitales</text>
+  <text x="130" y="405" font-family="Arial, sans-serif" font-size="56" font-weight="700" fill="#202636">para recuperar control</text>
+  <text x="130" y="470" font-family="Inter, Arial, sans-serif" font-size="24" fill="#5f6675">Building Better Business Systems</text>
+  <g fill="none" stroke="#17213a" stroke-width="4">
+    <path d="M820 208h120v76H820z"/>
+    <path d="M760 388h120v76H760z"/>
+    <path d="M970 388h120v76H970z"/>
+    <path d="M880 284v56h-60v48"/>
+    <path d="M940 284v56h90v48"/>
+  </g>
+</svg>
